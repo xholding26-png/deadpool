@@ -1,18 +1,16 @@
 import type { Metadata } from 'next'
+import { Inter } from 'next/font/google'
 import './globals.css'
 
+const inter = Inter({ subsets: ['latin'], weight: ['400', '500', '600', '700', '900'] })
+
 export const metadata: Metadata = {
-  title: 'Deadpool — Bet on Narratives',
-  description: 'The prediction market for crypto narratives. Stake on which narrative will dominate CT this week. Early callers earn more.',
+  title: 'Deadpool — The Prediction Market for Narratives',
+  description: 'Stake on which crypto narrative will dominate CT this week. Early callers win more. Built on Solana.',
   openGraph: {
     title: 'Deadpool — Bet on Narratives',
-    description: 'The prediction market for crypto narratives. Stake on which narrative will dominate CT this week.',
+    description: 'The prediction market for crypto narratives.',
     type: 'website',
-  },
-  twitter: {
-    card: 'summary_large_image',
-    title: 'Deadpool — Bet on Narratives',
-    description: 'The prediction market for crypto narratives. Stake on which narrative will dominate CT this week.',
   },
 }
 
@@ -23,11 +21,8 @@ export default function RootLayout({
 }) {
   return (
     <html lang="en" className="dark">
-      <body className="antialiased">
-        <div className="noise-overlay" />
-        <div className="grid-pattern min-h-screen">
-          {children}
-        </div>
+      <body className={`${inter.className} antialiased bg-[#08080c] text-white`}>
+        {children}
       </body>
     </html>
   )
